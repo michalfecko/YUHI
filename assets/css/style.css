@@ -941,18 +941,6 @@ a.contact__value:hover { color: var(--cobalt); }
 }
 
 
-/* ---------- Hero logo that docks into the navbar (home) ---------- */
-.dock-logo { display: none; }
-.js .dock-logo {
-  display: block;
-  position: fixed; left: 0; top: 0; z-index: 60;
-  color: var(--ink);
-  transform-origin: 0 0;
-  pointer-events: none;
-  will-change: transform;
-}
-.dock-logo .logo { display: block; width: 100%; }
-.js body.is-docking .site-header .brand .logo { visibility: hidden; }
 
 /* ---------- Pricing ---------- */
 .tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -994,8 +982,7 @@ a.contact__value:hover { color: var(--cobalt); }
 .plan-peek span { display: block; margin-top: 8px; font-size: 0.9rem; font-weight: 600; }
 @media (max-width: 600px) { .plan-peek { width: 220px; } }
 
-/* ---------- Phones: no big hero logo, sticky booking button ---------- */
-@media (max-width: 760px) { .js .dock-logo { display: none !important; } }
+/* ---------- Phones: sticky booking button ---------- */
 .mobile-book { display: none; }
 @media (max-width: 760px) {
   .mobile-book {

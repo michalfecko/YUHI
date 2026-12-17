@@ -262,49 +262,6 @@
     update();
   })();
 
-  /* Big hero logo that shrinks into the navbar while scrolling */
-  (function initDock() {
-    var dock = document.querySelector(".dock-logo");
-    var hero = document.querySelector(".hero");
-    var target = document.querySelector(".site-header .brand .logo");
-    if (!dock || !hero || !target) return;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var phone = window.matchMedia("(max-width: 760px)");          /* phones: logo stays in the navbar only */
-    var RATIO = 110 / 335, ticking = false;
-
-    function render() {
-      ticking = false;
-      if (reduce.matches || phone.matches) { dock.style.display = "none"; document.body.classList.remove("is-docking"); return; }
-      dock.style.display = "";
-      var t = target.getBoundingClientRect();
-      var vw = window.innerWidth;
-      /* the big logo sits in the free band between the top of the hero and the headline */
-      var title = hero.querySelector(".hero__title");
-      var bandTop = hero.offsetTop + 24;
-      var bandBottom = title ? title.getBoundingClientRect().top + window.scrollY - 32 : hero.offsetTop + hero.offsetHeight * 0.7;
-      var band = Math.max(bandBottom - bandTop, 80);
-      var bigW = Math.min(vw * 0.7, 820, band / RATIO);
-      var startX = (vw - bigW) / 2;
-      var startY = bandTop + (band - bigW * RATIO) / 2;
-      var p = Math.min(Math.max(window.scrollY / (hero.offsetHeight * 0.5), 0), 1);
-      p = 1 - Math.pow(1 - p, 3);                               /* ease-out */
-      var w = bigW + (t.width - bigW) * p;
-      var x = startX + (t.left - startX) * p;
-      var y = startY + (t.top - startY) * p;
-      var done = p >= 1;
-      /* lay out at the big size and only ever scale down, so the vector stays sharp */
-      dock.style.width = bigW + "px";
-      dock.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + (w / bigW) + ")";
-      dock.style.visibility = done ? "hidden" : "visible";
-      document.body.classList.toggle("is-docking", !done);
-    }
-    function request() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
-    window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
-    window.addEventListener("load", request);
-    render();
-  })();
-
   /* Floor plan: hover or focus a numbered marker to see a photo of that part of the studio */
   (function initPlanPeek() {
     var spots = [].slice.call(document.querySelectorAll(".plan__hot"));
