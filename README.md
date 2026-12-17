@@ -45,7 +45,7 @@ Static site for the yuhi photo studio (Tomášikova 26, Bratislava). Plain HTML,
 - **Photos**: keep the same file name to swap a photo, or change the `src`. Use WebP around 1400–2000 px wide.
 
 ## After changing CSS or JavaScript
-Raise the `?v=` number on the stylesheet and script links in every page (currently `?v=35`) so visitors' browsers load the new files instead of cached ones.
+Raise the `?v=` number on the stylesheet and script links in every page (currently `?v=36`) so visitors' browsers load the new files instead of cached ones.
 
 ## Preview locally
 ```bash

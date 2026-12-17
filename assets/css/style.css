@@ -263,7 +263,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.05; letter-spacing:
   padding-bottom: clamp(40px, 7vw, 88px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center; /* note sits level with the buttons */
+  align-items: end; /* note sits on the same line as the buttons */
   gap: 40px;
 }
 .hero h1 {
