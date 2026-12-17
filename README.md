@@ -13,10 +13,10 @@ Static site for the yuhi photo studio (Tomášikova 26, Bratislava). Plain HTML,
 4. After a minute or two the site is live at `https://<user>.github.io/<repo>/`. All links are relative, so it works both there and on your own domain.
 
 ### Custom domain (e.g. yuhi.sk)
-1. **Settings → Pages → Custom domain**: enter `yuhi.sk` and save (GitHub adds a `CNAME` file to the repo; pull it before your next push).
+1. The `CNAME` file in this folder already says `yuhi.sk`; GitHub reads it automatically.
 2. At your domain registrar, set the DNS records GitHub lists for an apex domain (four `A` records to GitHub's IPs, plus `www` as a `CNAME` to `<user>.github.io`).
 3. Once the domain works, tick **Enforce HTTPS**.
-4. Then make the social-preview image a full URL: in `index.html` change `og:image` to `https://yuhi.sk/assets/img/hero-cyclorama.webp`.
+4. Page addresses for search engines (`canonical`, `og:image`, `sitemap.xml`, `robots.txt`) already point to `https://yuhi.sk/`. If the domain changes, update them too.
 
 ## Files
 | File | What it is |
@@ -27,7 +27,8 @@ Static site for the yuhi photo studio (Tomášikova 26, Bratislava). Plain HTML,
 | `vybavenie.html` | Vybavenie / Equipment, hidden for now (not in the menu, `noindex`). To show it, add its `<li>` back to the nav in every page and remove the `robots` meta tag. |
 | `404.html` | "Page not found", self-contained so it works at any address |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. Keep it. |
-| `robots.txt` | Lets search engines crawl the site |
+| `robots.txt`, `sitemap.xml` | Let search engines crawl the site |
+| `CNAME` | The custom domain for GitHub Pages (`yuhi.sk`) |
 | `assets/css/style.css` | All styles |
 | `assets/js/main.js` | Menu, scroll effects, carousel, lightbox, language switch |
 | `assets/js/i18n.js` | All texts in Slovak and English |
